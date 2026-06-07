@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WonderLand Tales - ดินแดนปุยเมฆนิทานเด็กพาสเทลสุดน่ารัก</title>
+    
+    <!-- Tailwind CSS for Responsive Layout & Theme Styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Itim (Friendly Thai Rounded) and Fredoka (Playful English Rounded) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Itim&family=Fredoka:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for UI Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Itim', 'sans-serif'],
+                        playful: ['Fredoka', 'sans-serif'],
+                    },
+                    colors: {
+                        pastelPink: '#FFD1DC',      // Soft macaron pink
+                        pastelPinkLight: '#FFF0F5', // Lavender blush pink
+                        pastelBlue: '#BCE2FC',      // Soft sky blue
+                        pastelBlueLight: '#F0F8FF', // Soft ice blue
+                        pastelPurple: '#E8D3FF',    // Baby lavender
+                        pastelPurpleLight: '#F6F0FF', // Sweet lavender yogurt
+                        pastelYellow: '#FFF2CC',    // Soft pudding yellow
+                        pastelYellowLight: '#FFFDF0', // Milk vanilla cream
+                        pastelGreen: '#C5EFCB',     // Soft mint green
+                        pastelGreenLight: '#F0FFF4', // Pale melon cream
+                        cocoaWarm: '#5C4D4D',       // Soft cocoa brown for readable text
+                        cocoaLight: '#8A7A7A',
+                        strawberrySweet: '#FF8B94', // Soft sweet red
+                    },
+                    boxShadow: {
+                        'cloud': '0 15px 35px -10px rgba(255, 182, 193, 0.25), 0 8px 16px -8px rgba(188, 226, 252, 0.2)',
+                        'bubble': '0 0 20px rgba(255, 209, 220, 0.6)',
+                        'bookFold': 'inset 12px 0 24px -8px rgba(92, 77, 77, 0.1), inset -12px 0 24px -8px rgba(92, 77, 77, 0.1)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom cute pastel scrollbars */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF0F5;
+            border-radius: 20px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #FFD1DC 0%, #BCE2FC 100%);
+            border: 3px solid #FFF0F5;
+            border-radius: 20px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FFB6C1;
+        }
+
+        /* Floating cloud animations */
+        @keyframes float-cloud {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1.5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        .animate-float-cloud {
+            animation: float-cloud 6s ease-in-out infinite;
+        }
+
+        /* Cute bunny ear wiggle animation */
+        @keyframes ear-wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(-8deg); }
+        }
+        .animate-ear-left {
+            animation: ear-wiggle 3s infinite ease-in-out;
+            transform-origin: bottom right;
+        }
+        @keyframes ear-wiggle-right {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(8deg); }
+        }
+        .animate-ear-right {
+            animation: ear-wiggle-right 3.2s infinite ease-in-out;
+            transform-origin: bottom left;
+        }
+
+        /* Floating item animation */
+        @keyframes item-bounce {
+            0%, 100% { transform: translateY(0px) rotate(-12deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+        .animate-item-bounce {
+            animation: item-bounce 4s infinite ease-in-out;
+        }
+
+        /* Breathing visualizer core animation */
+        @keyframes breath-expand {
+            0%, 100% { transform: scale(1); background-color: #FFF0F5; box-shadow: 0 0 15px rgba(255, 182, 193, 0.4); }
+            50% { transform: scale(1.3); background-color: #E8D3FF; box-shadow: 0 0 35px rgba(232, 211, 255, 0.8); }
+        }
+        .animate-breath {
+            animation: breath-expand 5s infinite ease-in-out;
+        }
+
+        @keyframes pulse-bubble {
+            0%, 100% { filter: drop-shadow(0 0 4px rgba(255, 209, 220, 0.4)); transform: scale(1); }
+            50% { filter: drop-shadow(0 0 12px rgba(255, 209, 220, 0.8)); transform: scale(1.05); }
+        }
+        .animate-bubble-pulse {
+            animation: pulse-bubble 3s infinite ease-in-out;
+        }
+
+        @keyframes wave-bar {
+            0%, 100% { height: 4px; }
+            50% { height: 24px; }
+        }
+        .audio-bar {
+            animation: wave-bar 1s ease-in-out infinite;
+        }
+
+        /* Cute drop cap style with sweet color */
+        .cute-dropcap::first-letter {
+            font-family: 'Fredoka', 'Itim', sans-serif;
+            font-weight: 700;
+            font-size: 3.8rem;
+            float: left;
+            line-height: 0.85;
+            margin-right: 10px;
+            margin-top: 2px;
+            color: #FF8B94;
+            text-shadow: 2px 2px 0px #FFF0F5, 0 0 8px rgba(255, 182, 193, 0.6);
+        }
+
+        /* Twinkle stars background */
+        @keyframes twinkle-star {
+            0%, 100% { opacity: 0.3; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        .animate-twinkle {
+            animation: twinkle-star 2.5s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-[#FFFDF9] font-sans text-cocoaWarm min-h-screen flex flex-col selection:bg-pastelPink selection:text-cocoaWarm">
+
+    <!-- Standard Desktop Container Width = 1280px (Soft Curved Pastel Frame) -->
+    <div class="max-w-[1280px] w-full mx-auto flex-1 flex flex-col min-h-screen relative overflow-hidden bg-gradient-to-b from-[#FFFDF6] via-[#FFF5F7] to-[#F0F8FF] shadow-cloud border-x-4 border-pastelPink">
+        
+        <!-- Soft decorative background elements -->
+        <div class="absolute top-12 left-10 text-4xl opacity-20 animate-float-cloud">☁️</div>
+        <div class="absolute top-48 right-12 text-5xl opacity-25 animate-float-cloud" style="animation-delay: 2s;">☁️</div>
+        <div class="absolute bottom-24 left-16 text-4xl opacity-15 animate-float-cloud" style="animation-delay: 4s;">☁️</div>
+
+        <!-- Sweet Pastel Sticky Navigation Header -->
+        <header class="bg-gradient-to-r from-pastelPinkLight via-white to-pastelBlueLight py-4 px-6 md:px-10 flex flex-wrap justify-between items-center sticky top-0 z-40 border-b-2 border-pastelPink/40 shadow-sm">
+            
+            <!-- Adorable Cloud Brand Logo -->
+            <div onclick="switchPage('home')" class="flex items-center gap-3 cursor-pointer transform hover:scale-105 transition-all duration-300">
+                <span class="text-4xl filter drop-shadow-md animate-float-cloud">🌸☁️</span>
+                <div>
+                    <h1 class="text-2xl font-playful font-bold text-strawberrySweet tracking-wide flex items-center gap-1">
+                        WONDERLAND TALES
+                        <span class="text-[10px] bg-[#FFE0E6] text-[#FF5A79] font-playful font-bold py-1 px-2.5 rounded-full shadow-sm tracking-wider">CUTE 🍼</span>
+                    </h1>
+                    <p class="text-[11px] text-cocoaLight tracking-wide font-semibold">ป่าไม้และปุยเมฆนิทานหวานละมุนใจสำหรับเด็กเล็ก</p>
+                </div>
+            </div>
+
+            <!-- Soft Pill Buttons Navigation -->
+            <nav class="flex flex-wrap items-center gap-2 mt-3 lg:mt-0">
+                <button onclick="switchPage('home')" class="nav-btn bg-white text-cocoaWarm hover:bg-pastelPinkLight border-2 border-pastelPink/50 px-4 py-2 rounded-full font-bold transition-all shadow-sm active:scale-95 flex items-center gap-1.5 min-h-[48px]">
+                    🏠 หน้าแรก
+                </button>
+                <button onclick="switchPage('library')" class="nav-btn bg-white text-cocoaWarm hover:bg-pastelBlueLight border-2 border-pastelBlue/50 px-4 py-2 rounded-full font-bold transition-all shadow-sm active:scale-95 flex items-center gap-1.5 min-h-[48px]">
+                    📖 ปุยเมฆนิทาน
+                </button>
+                <button onclick="switchPage('games')" class="nav-btn bg-white text-cocoaWarm hover:bg-pastelGreenLight border-2 border-pastelGreen/50 px-4 py-2 rounded-full font-bold transition-all shadow-sm active:scale-95 flex items-center gap-1.5 min-h-[48px]">
+                    🎨 สวนศิลป์ดนตรี
+                </button>
+                <button onclick="switchPage('parents')" class="nav-btn bg-white text-cocoaWarm hover:bg-pastelPurpleLight border-2 border-pastelPurple/50 px-4 py-2 rounded-full font-bold transition-all shadow-sm active:scale-95 flex items-center gap-1.5 min-h-[48px]">
+                    🔐 ยามผู้ปกครอง
+                </button>
+            </nav>
+
+            <!-- Ambience Soft Music Controller -->
+            <div class="flex items-center gap-2 ml-auto lg:ml-2 mt-3 lg:mt-0">
+                <button id="bg-sound-btn" onclick="toggleAmbience()" class="bg-gradient-to-b from-[#FFF5F7] to-pastelPink hover:from-pastelPink hover:to-[#FFB6C1] text-strawberrySweet p-3 rounded-full border-2 border-white w-12 h-12 flex items-center justify-center transition-all duration-300 hover:rotate-12 active:scale-90 shadow-md animate-bubble-pulse" title="เปิด/ปิดดนตรีป่าแสนสบาย">
+                    <i class="fas fa-music text-lg"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content Area with Light Padding -->
+        <main class="flex-1 p-4 md:p-8 flex flex-col justify-start">
+            
+            <!-- PAGE 1: LUXURIOUS CUTE HOME PAGE -->
+            <section id="page-home" class="page-section flex flex-col gap-8">
+                
+                <!-- Main Grand Cloud Banner Frame -->
+                <div class="relative bg-gradient-to-b from-pastelPinkLight via-white to-pastelBlueLight text-cocoaWarm rounded-[36px] p-6 md:p-12 text-center overflow-hidden border-2 border-pastelPink/40 shadow-cloud">
+                    
+                    <!-- Cute background decorations -->
+                    <div class="absolute top-4 left-4 text-3xl opacity-30 animate-twinkle">✨</div>
+                    <div class="absolute top-4 right-4 text-3xl opacity-30 animate-twinkle" style="animation-delay: 1s;">🌟</div>
+                    <div class="absolute bottom-4 left-6 text-2xl opacity-20 animate-twinkle" style="animation-delay: 1.5s;">🎈</div>
+                    <div class="absolute bottom-4 right-6 text-2xl opacity-20 animate-twinkle" style="animation-delay: 0.5s;">🍭</div>
+
+                    <span class="bg-white text-strawberrySweet text-xs font-bold px-4 py-1.5 rounded-full border-2 border-pastelPink/40 mb-4 tracking-wide inline-block animate-pulse shadow-sm">🌸 WELCOME TO WONDERLAND TALES 🌸</span>
+                    <h2 class="text-3xl md:text-5xl font-playful font-bold mb-4 leading-tight tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-strawberrySweet via-pastelPurple to-pastelBlue">
+                        ดินแดนปุยเมฆเทพนิยายแสนหวาน ✨
+                    </h2>
+                    <p class="text-base md:text-xl text-cocoaLight max-w-2xl mx-auto mb-10 leading-relaxed font-sans font-medium">
+                        สัมผัสเรื่องราวน่ารักแสนอบอุ่น ถนอมสายตาน้อง ๆ ด้วยโทนสีพาสเทลอ่อนละมุนตา พร้อมมาสคอตน่ารักคอยกล่อมฝันและนำทางเรียนรู้
+                    </p>
+
+                    <!-- Chibi Mascots Grid with Sweet Details -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-3xl mx-auto z-10 relative">
+                        
+                        <!-- Mochi Bear Card -->
+                        <div onclick="triggerMascotSound('bear')" class="group bg-white hover:bg-pastelYellowLight border-2 border-pastelYellow p-5 rounded-3xl cursor-pointer transform hover:-translate-y-2 transition-all duration-300 shadow-sm hover:shadow-cloud flex flex-col items-center">
+                            <div class="w-28 h-28 transform group-hover:scale-105 transition-transform filter drop-shadow-sm">
+                                <svg viewBox="0 0 100 100" class="w-full h-full">
+                                    <defs>
+                                        <radialGradient id="bearCheek" cx="50%" cy="50%" r="50%">
+                                            <stop offset="0%" stop-color="#FFB6C1" stop-opacity="0.8"/>
+                                            <stop offset="100%" stop-color="#FFB6C1" stop-opacity="0"/>
+                                        </radialGradient>
+                                    </defs>
+                                    <!-- Ears -->
+                                    <circle cx="28" cy="28" r="12" fill="#E6C2A0" />
+                                    <circle cx="28" cy="28" r="7" fill="#FFCCD5" />
+                                    <circle cx="72" cy="28" r="12" fill="#E6C2A0" />
+                                    <circle cx="72" cy="28" r="7" fill="#FFCCD5" />
+                                    <!-- Head -->
+                                    <circle cx="50" cy="56" r="34" fill="#F4D3B5" />
+                                    <!-- Cheek blush -->
+                                    <circle cx="30" cy="62" r="8" fill="url(#bearCheek)" />
+                                    <circle cx="70" cy="62" r="8" fill="url(#bearCheek)" />
+                                    <!-- Snout -->
+                                    <ellipse cx="50" cy="64" rx="11" ry="8" fill="#FFF" />
+                                    <!-- Nose/Mouth -->
+                                    <ellipse cx="50" cy="61" rx="4" ry="3" fill="#5C4D4D" />
+                                    <path d="M46,65 Q50,68 54,65" stroke="#5C4D4D" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                                    <!-- Sparkly Eyes -->
+                                    <circle cx="36" cy="50" r="4.5" fill="#5C4D4D" />
+                                    <circle cx="34.5" cy="48" r="1.5" fill="#FFF" />
+                                    <circle cx="37" cy="51" r="0.7" fill="#FFF" />
+                                    <circle cx="64" cy="50" r="4.5" fill="#5C4D4D" />
+                                    <circle cx="62.5" cy="48" r="1.5" fill="#FFF" />
+                                    <circle cx="65" cy="51" r="0.7" fill="#FFF" />
+                                </svg>
+                            </div>
+                            <span class="bg-pastelYellow text-cocoaWarm font-bold px-3 py-1 rounded-full text-xs mt-3 shadow-sm">พี่หมีโมจิ 🐻</span>
+                            <p class="text-[11px] text-cocoaLight mt-1 font-medium">พี่หมีผู้อบอุ่น แสนใจดีและอ่อนโยน</p>
+                        </div>
+
+                        <!-- Berry Bunny Card -->
+                        <div onclick="triggerMascotSound('rabbit')" class="group bg-white hover:bg-pastelPinkLight border-2 border-pastelPink p-5 rounded-3xl cursor-pointer transform hover:-translate-y-2 transition-all duration-300 shadow-sm hover:shadow-cloud flex flex-col items-center">
+                            <div class="w-28 h-28 transform group-hover:scale-105 transition-transform filter drop-shadow-sm">
+                                <svg viewBox="0 0 100 100" class="w-full h-full">
+                                    <defs>
+                                        <radialGradient id="bunnyCheek" cx="50%" cy="50%" r="50%">
+                                            <stop offset="0%" stop-color="#FF9EAE" stop-opacity="0.8"/>
+                                            <stop offset="100%" stop-color="#FF9EAE" stop-opacity="0"/>
+                                        </radialGradient>
+                                    </defs>
+                                    <!-- Long Ears with classes for wiggle -->
+                                    <g class="animate-ear-left">
+                                        <rect x="25" y="8" width="12" height="38" rx="6" fill="#FFC0CB" transform="rotate(-10 31 27)" />
+                                        <rect x="28" y="13" width="6" height="28" rx="3" fill="#FFF0F5" transform="rotate(-10 31 27)" />
+                                    </g>
+                                    <g class="animate-ear-right">
+                                        <rect x="63" y="8" width="12" height="38" rx="6" fill="#FFC0CB" transform="rotate(10 69 27)" />
+                                        <rect x="66" y="13" width="6" height="28" rx="3" fill="#FFF0F5" transform="rotate(10 69 27)" />
+                                    </g>
+                                    <!-- Head -->
+                                    <circle cx="50" cy="58" r="32" fill="#FFE4E1" />
+                                    <!-- Sparkly Eyes -->
+                                    <circle cx="37" cy="54" r="4.5" fill="#5C4D4D" />
+                                    <circle cx="35.5" cy="52" r="1.5" fill="#FFF" />
+                                    <circle cx="38" cy="55" r="0.7" fill="#FFF" />
+                                    <circle cx="63" cy="54" r="4.5" fill="#5C4D4D" />
+                                    <circle cx="61.5" cy="52" r="1.5" fill="#FFF" />
+                                    <circle cx="64" cy="55" r="0.7" fill="#FFF" />
+                                    <!-- Blush -->
+                                    <circle cx="28" cy="61" r="7" fill="url(#bunnyCheek)" />
+                                    <circle cx="72" cy="61" r="7" fill="url(#bunnyCheek)" />
+                                    <!-- Nose & Smile -->
+                                    <polygon points="48,60 52,60 50,63" fill="#FF5A79" />
+                                    <path d="M 46,65 Q 50,68 54,65" stroke="#FF5A79" stroke-width="2" fill="none" stroke-linecap="round" />
+                                </svg>
+                            </div>
+                            <span class="bg-pastelPink text-cocoaWarm font-bold px-3 py-1 rounded-full text-xs mt-3 shadow-sm">น้องกระต่ายเบอร์รี่ 🐰</span>
+                            <p class="text-[11px] text-cocoaLight mt-1 font-medium">กระต่ายพาสเทลร่าเริง รักการแบ่งปัน</p>
+                        </div>
+
+                        <!-- Pippo Owl Card -->
+                        <div onclick="triggerMascotSound('owl')" class="group bg-white hover:bg-pastelPurpleLight border-2 border-pastelPurple p-5 rounded-3xl cursor-pointer transform hover:-translate-y-2 transition-all duration-300 shadow-sm hover:shadow-cloud flex flex-col items-center">
+                            <div class="w-28 h-28 transform group-hover:scale-105 transition-transform filter drop-shadow-sm">
+                                <svg viewBox="0 0 100 100" class="w-full h-full">
+                                    <defs>
+                                        <radialGradient id="owlCheek" cx="50%" cy="50%" r="50%">
+                                            <stop offset="0%" stop-color="#FFBB33" stop-opacity="0.6"/>
+                                            <stop offset="100%" stop-color="#FFBB33" stop-opacity="0"/>
+                                        </radialGradient>
+                                    </defs>
+                                    <!-- Ear Tufts -->
+                                    <polygon points="22,26 38,34 26,46" fill="#D3B8EE" />
+                                    <polygon points="78,26 62,34 74,46" fill="#D3B8EE" />
+                                    <!-- Head & Body -->
+                                    <circle cx="50" cy="58" r="32" fill="#E8D3FF" />
+                                    <ellipse cx="50" cy="62" rx="22" ry="20" fill="#FFFDF9" />
+                                    <!-- Soft Feather details -->
+                                    <path d="M44,60 Q50,56 56,60" stroke="#CBB4E8" stroke-width="2.5" fill="none" />
+                                    <path d="M44,66 Q50,62 56,66" stroke="#CBB4E8" stroke-width="2.5" fill="none" />
+                                    <!-- Huge Sparkly Eyes -->
+                                    <circle cx="36" cy="46" r="11" fill="#FFF" stroke="#FFDAB9" stroke-width="2" />
+                                    <circle cx="36" cy="46" r="4.5" fill="#5C4D4D" />
+                                    <circle cx="34.5" cy="44" r="1.5" fill="#FFF" />
+                                    <circle cx="64" cy="46" r="11" fill="#FFF" stroke="#FFDAB9" stroke-width="2" />
+                                    <circle cx="64" cy="46" r="4.5" fill="#5C4D4D" />
+                                    <circle cx="62.5" cy="44" r="1.5" fill="#FFF" />
+                                    <!-- Nose -->
+                                    <polygon points="47,50 53,50 50,58" fill="#FFB266" />
+                                    <!-- Blush -->
+                                    <circle cx="24" cy="54" r="5" fill="url(#owlCheek)" />
+                                    <circle cx="76" cy="54" r="5" fill="url(#owlCheek)" />
+                                </svg>
+                            </div>
+                            <span class="bg-pastelPurple text-cocoaWarm font-bold px-3 py-1 rounded-full text-xs mt-3 shadow-sm">น้องนกฮูกปิปโป้ 🦉</span>
+                            <p class="text-[11px] text-cocoaLight mt-1 font-medium">ลูกนกฮูกป้อมกลม ผู้รักการนอนและนิทรา</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Magical Story Portals (Cloud Cards layout) -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    
+                    <!-- Library Card -->
+                    <div onclick="switchPage('library')" class="cursor-pointer group relative bg-white hover:bg-pastelBlueLight p-6 rounded-[32px] border-2 border-pastelBlue/40 transition-all duration-300 shadow-sm hover:shadow-cloud hover:-translate-y-2 overflow-hidden flex flex-col justify-between min-h-[250px]">
+                        <div class="absolute -right-6 -bottom-6 text-9xl opacity-5 transform group-hover:scale-110 group-hover:rotate-12 transition-all duration-300 text-pastelBlue">📖</div>
+                        <div class="flex items-center justify-between w-full">
+                            <span class="text-4xl animate-float-cloud">🐰</span>
+                            <i class="fas fa-magic text-pastelPink text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-cocoaWarm mb-1 group-hover:text-strawberrySweet transition-colors">ปุยเมฆนิทานมีชีวิต</h3>
+                            <p class="text-cocoaLight text-xs leading-relaxed font-medium">นิทานปุยเมฆสีพาสเทลแสนหวาน พาน้อง ๆ เดินทางผ่านจินตนาการ คลายอารมณ์และหลับปุ๋ยสบายใจ</p>
+                        </div>
+                    </div>
+
+                    <!-- Games Card -->
+                    <div onclick="switchPage('games')" class="cursor-pointer group relative bg-white hover:bg-pastelGreenLight p-6 rounded-[32px] border-2 border-pastelGreen/40 transition-all duration-300 shadow-sm hover:shadow-cloud hover:-translate-y-2 overflow-hidden flex flex-col justify-between min-h-[250px]">
+                        <div class="absolute -right-6 -bottom-6 text-9xl opacity-5 transform group-hover:scale-110 group-hover:rotate-12 transition-all duration-300 text-pastelGreen">🎨</div>
+                        <div class="flex items-center justify-between w-full">
+                            <span class="text-4xl animate-float-cloud" style="animation-delay: 1.5s;">🦉</span>
+                            <i class="fas fa-feather text-pastelYellow text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-cocoaWarm mb-1 group-hover:text-strawberrySweet transition-colors">สวนสร้างสรรค์ระบายสี</h3>
+                            <p class="text-cocoaLight text-xs leading-relaxed font-medium">แต่งแต้มสีสันพาสเทลลงบนแผ่นภาพ พร้อมเรียนรู้จังหวะจับคู่เสียงดนตรีปริศนาของผองสัตว์</p>
+                        </div>
+                    </div>
+
+                    <!-- Parents Card -->
+                    <div onclick="switchPage('parents')" class="cursor-pointer group relative bg-white hover:bg-pastelPurpleLight p-6 rounded-[32px] border-2 border-pastelPurple/40 transition-all duration-300 shadow-sm hover:shadow-cloud hover:-translate-y-2 overflow-hidden flex flex-col justify-between min-h-[250px]">
+                        <div class="absolute -right-6 -bottom-6 text-9xl opacity-5 transform group-hover:scale-110 group-hover:rotate-12 transition-all duration-300 text-pastelPurple">👨‍👩‍👧</div>
+                        <div class="flex items-center justify-between w-full">
+                            <span class="text-4xl animate-float-cloud" style="animation-delay: 3s;">🐻</span>
+                            <i class="fas fa-lock text-pastelPink text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-cocoaWarm mb-1 group-hover:text-strawberrySweet transition-colors">ยามผู้ปกครอง</h3>
+                            <p class="text-cocoaLight text-xs leading-relaxed font-medium">ระบบตั้งเวลากล่อมไพรรักษาสายตา เพื่อนำพาน้อง ๆ สู่ช่วงเวลาสมาธิและหลับพักผ่อนอย่างลงตัว</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Showcase Adorable Book Recommendation -->
+                <div class="bg-gradient-to-r from-pastelYellowLight to-white border-2 border-pastelYellow rounded-[32px] p-6 shadow-cloud flex flex-col lg:flex-row items-center gap-6 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-16 h-16 bg-gradient-to-br from-pastelYellow/20 to-transparent rounded-bl-full"></div>
+                    
+                    <div class="bg-gradient-to-tr from-pastelGreenLight to-white p-6 rounded-2xl w-full lg:w-1/4 flex items-center justify-center relative overflow-hidden group shadow-inner border border-pastelGreen/30">
+                        <span class="text-7xl transform group-hover:scale-110 transition-transform duration-300 z-10 animate-float-cloud">🐢</span>
+                    </div>
+
+                    <div class="flex-1 text-center lg:text-left">
+                        <span class="bg-pastelYellow text-cocoaWarm text-xs font-bold px-3 py-1 rounded-full border border-pastelYellow shadow-sm inline-block">⭐ เรื่องแนะนำวันนี้ ⭐</span>
+                        <h3 class="text-2xl font-bold text-cocoaWarm mt-3">เต่าน้อยต้วมเตี้ยมปีนเขาป่าพาสเทล</h3>
+                        <p class="text-cocoaLight mt-2 text-sm leading-relaxed font-medium">
+                            การผจญภัยแสนสงบและอ่อนโยนที่จะช่วยสร้างพลังใจและความพากเพียรผ่านภาพวาดพาสเทลแสนหวาน ชวนเด็ก ๆ มาช่วยปีนไปเก็บผลเบอร์รี่สีสดใสกันนะครับ!
+                        </p>
+                        <button onclick="readStory(2)" class="mt-6 bg-gradient-to-b from-pastelYellow to-pastelPink hover:from-pastelPink hover:to-pastelPinkLight text-cocoaWarm font-bold px-8 py-3 rounded-full shadow-sm hover:shadow-cloud active:scale-95 transition-all duration-300 min-h-[48px] flex items-center gap-2 mx-auto lg:mx-0">
+                            <span>📖 กางสมุดนิทานฟังเสียง</span>
+                            <i class="fas fa-heart text-strawberrySweet"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 2: FAIRY TALE LIBRARY -->
+            <section id="page-library" class="page-section hidden flex-col gap-6">
+                <div class="text-center mb-4">
+                    <h2 class="text-3xl font-playful font-bold text-strawberrySweet">📚 สมุดภาพเทพนิยายปุยเมฆ</h2>
+                    <p class="text-cocoaLight mt-1 text-sm font-medium">แตะเปิดกระดาษนุ่มนวลเพื่อรับชมภาพพาสเทลและฟังเสียงบรรเลงแสนรัก</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    
+                    <!-- Story 1 Card -->
+                    <div onclick="readStory(1)" class="bg-white hover:shadow-cloud rounded-[32px] border-2 border-pastelPink overflow-hidden cursor-pointer transform hover:-translate-y-2 transition-all duration-300 flex flex-col h-full group">
+                        <div class="h-44 bg-gradient-to-b from-pastelPinkLight to-white flex items-center justify-center relative border-b border-pastelPink/30">
+                            <span class="text-7xl transform group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300">🥕</span>
+                            <span class="absolute bottom-3 left-3 bg-pastelPink text-cocoaWarm font-bold text-[11px] px-3 py-1 rounded-full border border-white">🍰 คุณธรรม</span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-lg font-bold text-cocoaWarm mb-2 group-hover:text-strawberrySweet transition-colors">กระต่ายเบอร์รี่กับแครอทแบ่งปัน</h3>
+                                <p class="text-cocoaLight text-xs leading-relaxed font-medium">เรื่องราวการแบ่งปันแสนหวานของน้องพิงกี้ในทุ่งสีพาสเทลแสนสงบ</p>
+                            </div>
+                            <button class="w-full mt-6 bg-gradient-to-b from-[#FFF5F7] to-pastelPink text-cocoaWarm font-bold py-2.5 rounded-full shadow-sm group-hover:shadow-cloud transition-all min-h-[48px] flex items-center justify-center gap-2 text-sm">
+                                <i class="fas fa-book-open text-strawberrySweet"></i>
+                                <span>เปิดกระดาษบันทึก</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Story 2 Card -->
+                    <div onclick="readStory(2)" class="bg-white hover:shadow-cloud rounded-[32px] border-2 border-pastelGreen overflow-hidden cursor-pointer transform hover:-translate-y-2 transition-all duration-300 flex flex-col h-full group">
+                        <div class="h-44 bg-gradient-to-b from-pastelGreenLight to-white flex items-center justify-center relative border-b border-pastelGreen/30">
+                            <span class="text-7xl transform group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300">🐢🍇</span>
+                            <span class="absolute bottom-3 left-3 bg-pastelGreen text-cocoaWarm font-bold text-[11px] px-3 py-1 rounded-full border border-white">🌱 ความเพียร</span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-lg font-bold text-cocoaWarm mb-2 group-hover:text-strawberrySweet transition-colors">เต่าน้อยต้วมเตี้ยมปีนเขาป่าพาสเทล</h3>
+                                <p class="text-cocoaLight text-xs leading-relaxed font-medium">ความเพียรพยายามของเจ้าเต่าต้อยในการไต่เขาสูงเพื่อบลูเบอร์รี่สุกหวาน</p>
+                            </div>
+                            <button class="w-full mt-6 bg-gradient-to-b from-pastelGreenLight to-pastelGreen text-cocoaWarm font-bold py-2.5 rounded-full shadow-sm group-hover:shadow-cloud transition-all min-h-[48px] flex items-center justify-center gap-2 text-sm">
+                                <i class="fas fa-book-open text-cocoaWarm"></i>
+                                <span>เปิดกระดาษบันทึก</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Story 3 Card -->
+                    <div onclick="readStory(3)" class="bg-white hover:shadow-cloud rounded-[32px] border-2 border-pastelPurple overflow-hidden cursor-pointer transform hover:-translate-y-2 transition-all duration-300 flex flex-col h-full group">
+                        <div class="h-44 bg-gradient-to-b from-pastelPurpleLight to-white flex items-center justify-center relative border-b border-pastelPurple/30">
+                            <span class="text-7xl transform group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300">🌙💤</span>
+                            <span class="absolute bottom-3 left-3 bg-pastelPurple text-cocoaWarm font-bold text-[11px] px-3 py-1 rounded-full border border-white">✨ ฝึกสมาธิก่อนนอน</span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-lg font-bold text-cocoaWarm mb-2 group-hover:text-strawberrySweet transition-colors">ลูกหมีโมจิกับดวงดาววิเศษ</h3>
+                                <p class="text-cocoaLight text-xs leading-relaxed font-medium">กิจกรรมปรับลมหายใจเข้าออกแผ่วเบา ชวนเคลิ้มฝันหลับปุ๋ยสบายใจ</p>
+                            </div>
+                            <button class="w-full mt-6 bg-gradient-to-b from-pastelPurpleLight to-pastelPurple text-cocoaWarm font-bold py-2.5 rounded-full shadow-sm group-hover:shadow-cloud transition-all min-h-[48px] flex items-center justify-center gap-2 text-sm">
+                                <i class="fas fa-book-open text-cocoaWarm"></i>
+                                <span>เปิดกระดาษบันทึก</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- COZY CUTE STORYBOOK READER (Grand 3D Paper Book Layout) -->
+            <section id="story-reader" class="hidden fixed inset-0 z-50 bg-[#FFF5F7]/95 backdrop-blur-md flex items-center justify-center p-2 md:p-4 overflow-y-auto">
+                
+                <!-- Main Soft Rounded Pastel Book Container -->
+                <div class="bg-white w-full max-w-5xl rounded-[32px] overflow-hidden shadow-cloud flex flex-col max-h-[96vh] border-4 border-pastelPink relative">
+                    
+                    <!-- Velvet Silk Ribbon Bookmark -->
+                    <div class="absolute top-0 right-12 w-6 h-20 bg-pastelPink rounded-b-lg shadow-md flex items-end justify-center pb-2 z-30 transition-transform hover:-translate-y-1 pointer-events-none border-b-2 border-white">
+                        <i class="fas fa-star text-white text-[10px]"></i>
+                    </div>
+
+                    <!-- Book Header -->
+                    <div id="reader-header" class="p-4 flex justify-between items-center text-cocoaWarm font-bold text-lg md:text-xl border-b-2 border-pastelPink/30 relative z-20 shadow-sm">
+                        <div class="flex items-center gap-2">
+                            <span>🌸</span>
+                            <span id="story-title" class="tracking-wide">คัมภีร์นิทานนุ่มฟู</span>
+                        </div>
+                        <button onclick="closeStory()" class="bg-pastelPinkLight hover:bg-pastelPink text-strawberrySweet rounded-full w-10 h-10 flex items-center justify-center transition-all shadow-inner border border-pastelPink/30 min-h-[40px] min-w-[40px]">
+                            <i class="fas fa-times text-lg"></i>
+                        </button>
+                    </div>
+
+                    <!-- Open Book Pages (Cream Paper Style) -->
+                    <div class="flex-1 overflow-y-auto md:overflow-hidden p-3 md:p-6 grid grid-cols-1 md:grid-cols-2 gap-0 relative bg-pastelYellowLight">
+                        
+                        <!-- Left Page (Magical Sweet Graphics with Real Animation Panels) -->
+                        <div class="bg-white p-4 rounded-t-[20px] md:rounded-l-[20px] md:rounded-r-none border-b-2 md:border-b-0 md:border-r-2 border-double border-pastelYellow/60 relative flex flex-col items-center justify-center min-h-[260px] md:min-h-0">
+                            <!-- Paper Dots overlay for textured feeling -->
+                            <div class="absolute inset-0 bg-[radial-gradient(#FFF0F5_2px,transparent_2px)] [background-size:12px_12px] opacity-40 pointer-events-none"></div>
+                            
+                            <!-- Masterpiece Illustration Frame -->
+                            <div class="w-full h-full max-h-[360px] aspect-square bg-pastelYellowLight/20 rounded-[24px] p-3 shadow-inner border-2 border-pastelPink/30 relative flex flex-col items-center justify-center overflow-hidden">
+                                
+                                <!-- Decorative corners -->
+                                <div class="absolute top-2 left-2 text-xs text-pastelPink/50">🌸</div>
+                                <div class="absolute top-2 right-2 text-xs text-pastelPink/50">🌸</div>
+                                <div class="absolute bottom-2 left-2 text-xs text-pastelPink/50">🌸</div>
+                                <div class="absolute bottom-2 right-2 text-xs text-pastelPink/50">🌸</div>
+
+                                <!-- Story 1 Graphics (Chibi Bunny + Floating Treats Animation) -->
+                                <div id="s1-graphic" class="hidden flex-col items-center justify-center w-full h-full relative">
+                                    <div class="absolute top-3 right-3 text-3xl animate-twinkle">🎈</div>
+                                    <!-- Cute interactive backdrop -->
+                                    <div class="absolute w-40 h-40 bg-pastelPinkLight/60 rounded-full blur-xl -z-10 animate-float-cloud"></div>
+                                    
+                                    <!-- Cute vector SVG Bunny -->
+                                    <div class="w-32 h-32 transform transition-transform filter drop-shadow-sm">
+                                        <svg viewBox="0 0 100 100" class="w-full h-full">
+                                            <!-- Ear wiggle -->
+                                            <g class="animate-ear-left">
+                                                <rect x="25" y="8" width="12" height="38" rx="6" fill="#FFC0CB" transform="rotate(-10 31 27)" />
+                                                <rect x="28" y="13" width="6" height="28" rx="3" fill="#FFF0F5" transform="rotate(-10 31 27)" />
+                                            </g>
+                                            <g class="animate-ear-right">
+                                                <rect x="63" y="8" width="12" height="38" rx="6" fill="#FFC0CB" transform="rotate(10 69 27)" />
+                                                <rect x="66" y="13" width="6" height="28" rx="3" fill="#FFF0F5" transform="rotate(10 69 27)" />
+                                            </g>
+                                            <!-- Head -->
+                                            <circle cx="50" cy="58" r="32" fill="#FFE4E1" />
+                                            <circle cx="37" cy="54" r="4.5" fill="#5C4D4D" />
+                                            <circle cx="35.5" cy="52" r="1.5" fill="#FFF" />
+                                            <circle cx="63" cy="54" r="4.5" fill="#5C4D4D" />
+                                            <circle cx="61.5" cy="52" r="1.5" fill="#FFF" />
+                                            <!-- Blush cheeks -->
+                                            <circle cx="28" cy="61" r="7" fill="#FFB6C1" opacity="0.8" />
+                                            <circle cx="72" cy="61" r="7" fill="#FFB6C1" opacity="0.8" />
+                                            <!-- Snout -->
+                                            <polygon points="48,60 52,60 50,63" fill="#FF5A79" />
+                                            <path d="M 46,65 Q 50,68 54,65" stroke="#FF5A79" stroke-width="2" fill="none" stroke-linecap="round" />
+                                        </svg>
+                                    </div>
+                                    <!-- Rotating / Bouncing treat item -->
+                                    <div id="s1-item-box" class="absolute bottom-4 text-5xl animate-item-bounce">
+                                        🥕
+                                    </div>
+                                </div>
+
+                                <!-- Story 2 Graphics (Real Mountain Climbing Path with Obstacle Rock) -->
+                                <div id="s2-graphic" class="hidden flex-col items-between justify-center w-full h-full relative">
+                                    <div class="absolute inset-0 bg-gradient-to-b from-pastelBlueLight to-pastelGreenLight z-0 rounded-2xl"></div>
+                                    <div class="absolute right-3 top-3 text-[11px] z-10 bg-white border border-pastelYellow px-3 py-1 rounded-full text-cocoaWarm font-bold shadow-sm flex items-center gap-1">
+                                        <span>🍇</span> เบอร์รี่วิเศษ
+                                    </div>
+                                    
+                                    <!-- Sweet Gold Trail Path -->
+                                    <svg class="absolute inset-0 w-full h-full z-10" viewBox="0 0 200 200" fill="none">
+                                        <path d="M20,160 Q 75,135 105,90 T 180,45" stroke="#FFD1DC" stroke-width="8" stroke-linecap="round"/>
+                                        <path d="M20,160 Q 75,135 105,90 T 180,45" stroke="#FFF" stroke-width="3" stroke-linecap="round" stroke-dasharray="3,6"/>
+                                    </svg>
+                                    
+                                    <!-- Moving Turtle Character -->
+                                    <div id="turtle-mascot" class="absolute z-20 text-6xl transition-all duration-700 ease-out transform -translate-x-1/2 -translate-y-1/2 filter drop-shadow-md animate-float-cloud" style="left: 15%; top: 80%;">
+                                        🐢
+                                    </div>
+
+                                    <!-- Obstacle Rock (Bounces when kids help push!) -->
+                                    <div id="rock-obstacle" class="absolute z-10 text-4xl transition-all duration-300" style="left: 48%; top: 52%;">
+                                        🪨
+                                    </div>
+                                </div>
+
+                                <!-- Story 3 Graphics (Interactive Starry Sleep Breath System) -->
+                                <div id="s3-graphic" class="hidden bg-gradient-to-b from-pastelPurpleLight to-[#FFF5F7] flex-col items-center justify-center w-full h-full absolute inset-0 p-4">
+                                    <div class="absolute top-6 left-8 text-xl animate-twinkle">⭐️</div>
+                                    <div class="absolute top-4 right-10 text-2xl animate-twinkle" style="animation-delay: 0.8s;">🌟</div>
+                                    <div class="absolute bottom-16 left-16 text-lg animate-twinkle" style="animation-delay: 1.4s;">✨</div>
+
+                                    <!-- Sweet Sleeping Chibi Bear -->
+                                    <div class="w-32 h-32 mb-4 filter drop-shadow-sm animate-float-cloud">
+                                        <svg viewBox="0 0 100 100" class="w-full h-full">
+                                            <circle cx="28" cy="38" r="11" fill="#E6C2A0" />
+                                            <circle cx="72" cy="38" r="11" fill="#E6C2A0" />
+                                            <circle cx="50" cy="62" r="32" fill="#F4D3B5" />
+                                            <!-- Sleeping closed eyes -->
+                                            <path d="M30,58 Q36,63 40,58" stroke="#5C4D4D" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                                            <path d="M60,58 Q64,63 70,58" stroke="#5C4D4D" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                                            <!-- Rosy cheeks -->
+                                            <circle cx="26" cy="68" r="6" fill="#FFB6C1" opacity="0.7" />
+                                            <circle cx="74" cy="68" r="6" fill="#FFB6C1" opacity="0.7" />
+                                            <ellipse cx="50" cy="68" rx="8" ry="6" fill="#FFF" />
+                                            <ellipse cx="50" cy="66" rx="3.5" ry="2" fill="#5C4D4D" />
+                                        </svg>
+                                    </div>
+                                    
+                                    <!-- Interactive guided breath bubble (Scales with CSS animation) -->
+                                    <div id="breathing-circle" class="w-24 h-24 bg-white/95 border-2 border-pastelPink rounded-full flex flex-col items-center justify-center text-center p-2 shadow-sm animate-breath">
+                                        <span class="text-[9px] text-strawberrySweet font-bold tracking-wide uppercase">ผ่อนคลาย</span>
+                                        <span class="text-xs text-cocoaWarm font-bold mt-0.5" id="breath-text">เข้า... ออก...</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Central Book Spine Shadow -->
+                        <div class="hidden md:block absolute top-0 bottom-0 left-1/2 w-6 -ml-3 shadow-bookFold pointer-events-none z-20"></div>
+
+                        <!-- Right Page (Cozy Premium Typography Content) -->
+                        <div class="bg-white p-4 rounded-b-[20px] md:rounded-r-[20px] md:rounded-l-none flex flex-col justify-between min-h-[300px] md:min-h-0 relative">
+                            <div class="absolute inset-0 bg-[radial-gradient(#FFFDF0_2px,transparent_2px)] [background-size:12px_12px] opacity-40 pointer-events-none"></div>
+
+                            <!-- Readable Narration Content Box -->
+                            <div class="bg-pastelYellowLight/30 p-5 rounded-2xl border border-pastelPink/20 shadow-inner flex-1 flex items-center mt-3 relative overflow-hidden">
+                                <p id="story-content-text" class="cute-dropcap text-cocoaWarm font-sans font-semibold text-xl md:text-2xl leading-relaxed tracking-wide text-left w-full">
+                                    เปิดสมุดนิทานแสนหวาน...
+                                </p>
+                            </div>
+
+                            <!-- Dynamic Premium Speech Player Controls -->
+                            <div class="flex flex-col gap-3 mt-4">
+                                
+                                <!-- Cute Sound Visualizer -->
+                                <div id="audio-wave-panel" class="hidden bg-pastelPinkLight border border-pastelPink/40 p-2.5 rounded-xl flex items-center justify-between gap-3 shadow-sm">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="text-lg">🗣️</span>
+                                        <span class="text-[11px] text-strawberrySweet font-bold tracking-wide">เสียงสังเคราะห์กล่อมฝันพาสเทล</span>
+                                    </div>
+                                    <div class="flex items-end gap-1 h-6 pr-1">
+                                        <div class="w-1 bg-pastelPink rounded-full audio-bar" style="animation-delay: 0.1s;"></div>
+                                        <div class="w-1 bg-pastelBlue rounded-full audio-bar" style="animation-delay: 0.4s;"></div>
+                                        <div class="w-1 bg-pastelPurple rounded-full audio-bar" style="animation-delay: 0.2s;"></div>
+                                        <div class="w-1 bg-pastelGreen rounded-full audio-bar" style="animation-delay: 0.6s;"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Play Button -->
+                                <button onclick="narratePage()" class="w-full bg-gradient-to-b from-pastelYellow to-pastelPink hover:from-pastelPink hover:to-pastelPinkLight text-cocoaWarm font-bold py-3 px-5 rounded-2xl shadow-sm hover:shadow-cloud transition-all duration-300 active:scale-95 flex items-center justify-center gap-2 min-h-[48px]">
+                                    <span class="text-xl" id="speaker-icon">🔊</span>
+                                    <span id="speaker-text" class="tracking-wide text-sm">กดฟังเสียงเล่าปุยเมฆ</span>
+                                </button>
+                                
+                                <!-- Speed Subpanel -->
+                                <div class="bg-[#FFFDF6] border border-pastelYellow p-2 rounded-xl flex flex-col sm:flex-row items-center justify-between gap-2">
+                                    <span class="text-[11px] text-cocoaLight font-bold">ความเร็วเสียงเล่า:</span>
+                                    <div class="flex gap-1.5 w-full sm:w-auto">
+                                        <button onclick="setVoiceSpeed(0.65)" id="speed-btn-slow" class="flex-1 sm:flex-none bg-white hover:bg-pastelYellow text-cocoaWarm px-2.5 py-1.5 rounded-lg border border-pastelYellow/60 text-xs font-bold flex items-center justify-center gap-1">
+                                            <span>🐢</span> ช้า
+                                        </button>
+                                        <button onclick="setVoiceSpeed(0.85)" id="speed-btn-normal" class="flex-1 sm:flex-none bg-pastelYellow text-cocoaWarm px-2.5 py-1.5 rounded-lg border border-pastelYellow text-xs font-bold flex items-center justify-center gap-1">
+                                            <span>🐻</span> ปกติ
+                                        </button>
+                                        <button onclick="setVoiceSpeed(1.15)" id="speed-btn-fast" class="flex-1 sm:flex-none bg-white hover:bg-pastelYellow text-cocoaWarm px-2.5 py-1.5 rounded-lg border border-pastelYellow/60 text-xs font-bold flex items-center justify-center gap-1">
+                                            <span>🐰</span> เร็ว
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Action area for story 2 -->
+                                <div id="s2-action-area" class="hidden bg-pastelGreenLight border border-pastelGreen/40 p-2.5 rounded-xl text-center shadow-inner">
+                                    <p class="text-cocoaWarm font-bold mb-1.5 text-xs flex items-center justify-center gap-1">
+                                        <span>ช่วยผลักดันก้อนหินออกจากทางเดิน!</span>
+                                        <span class="animate-bounce">👇</span>
+                                    </p>
+                                    <button onclick="pushRockObstacle()" class="bg-gradient-to-b from-pastelGreen to-white text-cocoaWarm border border-pastelGreen font-bold py-2 px-4 rounded-xl shadow-sm active:scale-95 transition-all min-h-[40px] w-full text-xs">
+                                        🪨 เคลื่อนก้อนหิน ฮึบ!
+                                    </button>
+                                </div>
+
+                                <!-- Stepper Navigation Buttons -->
+                                <div class="flex justify-between items-center gap-3 mt-1">
+                                    <button id="prev-page-btn" onclick="prevPage()" class="flex-1 bg-white hover:bg-pastelPinkLight border border-pastelPink/40 text-cocoaWarm py-2.5 rounded-xl font-bold shadow-sm transition active:scale-95 text-xs min-h-[40px]">
+                                        ⬅️ ก่อนหน้า
+                                    </button>
+                                    <span id="page-counter" class="text-cocoaWarm font-bold text-xs min-w-[70px] text-center">บทที่ 1 / 4</span>
+                                    <button id="next-page-btn" onclick="nextPage()" class="flex-1 bg-gradient-to-b from-pastelYellow to-pastelPink hover:from-pastelPink hover:to-pastelPinkLight text-cocoaWarm py-2.5 rounded-xl font-bold shadow-sm transition active:scale-95 text-xs min-h-[40px]">
+                                        ถัดไป ➡️
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 3: ART & MUSIC GAMES -->
+            <section id="page-games" class="page-section hidden flex-col gap-8">
+                <div class="text-center mb-2">
+                    <h2 class="text-3xl font-playful font-bold text-strawberrySweet">🎨 สวนสนุกดนตรีและศิลปะปุยเมฆ</h2>
+                    <p class="text-cocoaLight mt-1 text-sm font-medium">ระบายสีพาสเทลเพื่อความสนุกสนาน และฝึกสมาธิกับการจับคู่จังหวะเสียงดนตรี</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                    
+                    <!-- Cute Coloring canvas box -->
+                    <div class="bg-white rounded-[32px] p-6 border-2 border-pastelPink shadow-cloud flex flex-col items-center">
+                        <span class="bg-pastelPinkLight text-strawberrySweet text-xs font-bold px-3 py-1 rounded-full mb-2 border border-pastelPink shadow-sm">CREATIVE ART</span>
+                        <h3 class="text-xl font-bold text-cocoaWarm mb-1">🌳 ระบายสีต้นไม้พรรณไม้แสนสวย</h3>
+                        <p class="text-xs text-cocoaLight mb-4 text-center font-medium">แตะพู่กันจุ่มสีพาสเทล แล้วระบายลงบนภาพลายเส้นสบายอารมณ์</p>
+                        
+                        <!-- Canvas Frame with rounded cloud edges -->
+                        <div class="relative w-full aspect-square max-w-[340px] border-[12px] border-pastelYellow rounded-2xl overflow-hidden bg-white shadow-inner flex items-center justify-center">
+                            <canvas id="coloring-canvas" class="w-full h-full cursor-crosshair block bg-white"></canvas>
+                        </div>
+
+                        <!-- Pastel Palette Selections -->
+                        <div class="flex flex-wrap justify-center gap-2 mt-4">
+                            <button onclick="setPaintColor('#FFB6C1')" class="w-9 h-9 rounded-full border-2 border-white shadow-md transform hover:scale-110 active:scale-95 transition-all" style="background-color: #FFB6C1;" title="สีชมพูหวาน"></button>
+                            <button onclick="setPaintColor('#FFD1DC')" class="w-9 h-9 rounded-full border-2 border-white shadow-md transform hover:scale-110 active:scale-95 transition-all" style="background-color: #FFD1DC;" title="สีชมพูอ่อน"></button>
+                            <button onclick="setPaintColor('#BCE2FC')" class="w-9 h-9 rounded-full border-2 border-white shadow-md transform hover:scale-110 active:scale-95 transition-all" style="background-color: #BCE2FC;" title="สีฟ้าปุยเมฆ"></button>
+                            <button onclick="setPaintColor('#C5EFCB')" class="w-9 h-9 rounded-full border-2 border-white shadow-md transform hover:scale-110 active:scale-95 transition-all" style="background-color: #C5EFCB;" title="สีมินต์พาสเทล"></button>
+                            <button onclick="setPaintColor('#FFF2CC')" class="w-9 h-9 rounded-full border-2 border-white shadow-md transform hover:scale-110 active:scale-95 transition-all" style="background-color: #FFF2CC;" title="สีพุดดิ้งเหลือง"></button>
+                            <button onclick="setPaintColor('#E8D3FF')" class="w-9 h-9 rounded-full border-2 border-white shadow-md transform hover:scale-110 active:scale-95 transition-all" style="background-color: #E8D3FF;" title="สีม่วงลาเวนเดอร์"></button>
+                            <button onclick="setPaintColor('#FFDAB9')" class="w-9 h-9 rounded-full border-2 border-white shadow-md transform hover:scale-110 active:scale-95 transition-all" style="background-color: #FFDAB9;" title="สีพีช"></button>
+                            <button onclick="setPaintColor('#FFFFFF')" class="w-9 h-9 rounded-full border-2 border-stone-300 shadow-md transform hover:scale-110 active:scale-95 transition-all flex items-center justify-center bg-white" title="ยางลบปุยเมฆ">
+                                <i class="fas fa-eraser text-cocoaWarm text-xs"></i>
+                            </button>
+                        </div>
+
+                        <!-- Canvas operations -->
+                        <div class="flex gap-3 mt-4 w-full max-w-[340px]">
+                            <button onclick="clearCanvas()" class="flex-1 bg-white hover:bg-pastelPinkLight text-cocoaWarm font-bold py-2.5 px-3 rounded-xl border border-pastelPink/40 transition active:scale-95 text-xs min-h-[40px]">🗑️ ล้างภาพ</button>
+                            <button onclick="changeBrushSize()" class="flex-1 bg-pastelPink text-cocoaWarm hover:bg-pastelPinkLight font-bold py-2.5 px-3 rounded-xl border border-pastelPink/40 transition active:scale-95 text-xs min-h-[40px]">🖌️ ขนาดพู่กัน</button>
+                        </div>
+                    </div>
+
+                    <!-- Cute Sound guess game box -->
+                    <div class="bg-white rounded-[32px] p-6 border-2 border-pastelBlue shadow-cloud flex flex-col items-center">
+                        <span class="bg-pastelBlueLight text-cocoaWarm text-xs font-bold px-3 py-1 rounded-full mb-2 border border-pastelBlue shadow-sm">SOUND MATCH GAME</span>
+                        <h3 class="text-xl font-bold text-cocoaWarm mb-1">🔊 ฟังเสียงคัดคอกสัตว์ป่า</h3>
+                        <p class="text-xs text-cocoaLight mb-4 text-center font-medium">กดปุ่มหัวใจลำโพงสีหวานเพื่อฟังเสียงดนตรี แล้วทายว่าเป็นผองเพื่อนสัตว์ใด</p>
+                        
+                        <!-- Cute Heart Speaker button -->
+                        <div class="my-6 flex flex-col items-center relative">
+                            <button id="sound-play-btn" onclick="playSecretAnimalSound()" class="w-32 h-32 bg-gradient-to-tr from-pastelPinkLight to-pastelPink hover:from-pastelPink hover:to-pastelPinkLight rounded-full border-4 border-white shadow-bubble flex items-center justify-center transform hover:scale-105 active:scale-95 transition-all text-white text-4xl animate-bubble-pulse">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                            <p class="text-center text-xs font-bold text-strawberrySweet mt-4 animate-pulse">🔔 แตะหัวใจเพื่อส่งสัญญาณเสียง</p>
+                        </div>
+
+                        <!-- Answer choices -->
+                        <div class="grid grid-cols-3 gap-3 w-full mt-2">
+                            <!-- Card Bird -->
+                            <div onclick="guessAnimal('bird')" class="cursor-pointer bg-pastelYellowLight hover:bg-pastelYellow border-2 border-pastelYellow/40 rounded-xl p-3 text-center transform hover:-translate-y-1 transition-all shadow-sm">
+                                <span class="text-4xl block mb-1 animate-float-cloud">🐦</span>
+                                <span class="font-bold text-cocoaWarm text-xs block">นกแก้วจิ๋ว</span>
+                            </div>
+
+                            <!-- Card Frog -->
+                            <div onclick="guessAnimal('frog')" class="cursor-pointer bg-pastelGreenLight hover:bg-pastelGreen border-2 border-pastelGreen/40 rounded-xl p-3 text-center transform hover:-translate-y-1 transition-all shadow-sm">
+                                <span class="text-4xl block mb-1 animate-float-cloud" style="animation-delay: 1.5s;">🐸</span>
+                                <span class="font-bold text-cocoaWarm text-xs block">กบแก้มกลม</span>
+                            </div>
+
+                            <!-- Card Bee -->
+                            <div onclick="guessAnimal('bee')" class="cursor-pointer bg-pastelPinkLight hover:bg-pastelPink border-2 border-pastelPink/40 rounded-xl p-3 text-center transform hover:-translate-y-1 transition-all shadow-sm">
+                                <span class="text-4xl block mb-1 animate-float-cloud" style="animation-delay: 3s;">🐝</span>
+                                <span class="font-bold text-cocoaWarm text-xs block">คุณผึ้งหวาน</span>
+                            </div>
+                        </div>
+
+                        <!-- Feedback Box -->
+                        <div id="game-feedback" class="mt-4 p-3 bg-pastelGreenLight border border-pastelGreen/40 rounded-xl w-full text-center hidden">
+                            <span id="feedback-text" class="text-sm font-bold text-cocoaWarm">ถูกต้องเก่งที่สุดเลยจ้า! 🎉</span>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- PAGE 4: PARENTAL SETTINGS & TIPS -->
+            <section id="page-parents" class="page-section hidden flex-col gap-6">
+                
+                <!-- Security Gate Shield -->
+                <div id="parental-gate" class="bg-white max-w-sm mx-auto rounded-[32px] p-6 border-2 border-pastelPurple shadow-cloud text-center flex flex-col items-center relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-12 h-12 bg-pastelPurple/10 rounded-bl-full"></div>
+                    <span class="text-5xl mb-3 animate-float-cloud">🔐</span>
+                    <h3 class="text-lg font-bold text-cocoaWarm mb-1">ด่านล็อกปลอดภัยสำหรับผู้ใหญ่</h3>
+                    <p class="text-cocoaLight mb-4 text-xs font-medium">โปรดแก้โจทย์คณิตศาสตร์แสนสั้นเพื่อผ่านประตูผู้ปกครองนะครับ</p>
+                    
+                    <div class="bg-pastelPurpleLight rounded-xl p-4 border border-pastelPurple/30 mb-4 w-full shadow-inner">
+                        <span id="gate-question" class="text-2xl font-bold text-cocoaWarm">15 + 8 = ?</span>
+                    </div>
+
+                    <input type="number" id="gate-answer" class="w-full bg-[#FFFDF6] border-2 border-pastelPurple/40 rounded-xl py-2 px-3 text-center text-2xl font-bold focus:outline-none focus:border-pastelPurple mb-4 shadow-sm" placeholder="คำตอบคณิต">
+                    <button onclick="checkParentalGate()" class="w-full bg-gradient-to-b from-pastelPurple to-pastelPink hover:from-pastelPink hover:to-pastelPinkLight text-cocoaWarm font-bold py-3 rounded-xl transition shadow-sm active:scale-95 min-h-[48px] text-sm">ปลดล็อกประตูความปลอดภัย</button>
+                </div>
+
+                <!-- Unlocked Controls Pane -->
+                <div id="parents-unlocked-content" class="hidden flex-col gap-6">
+                    <div class="text-center">
+                        <h2 class="text-3xl font-playful font-bold text-strawberrySweet">👨‍👩‍👧 สถานีผู้ปกครองถนอมรักษาสายตา</h2>
+                        <p class="text-cocoaLight mt-1 text-sm font-medium">ตั้งเวลานอนหลับ และปรับสมดุลความเร็วคลื่นสมองเพื่อสุขภาพผู้เยาว์</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Screen timer control -->
+                        <div class="bg-white rounded-[32px] p-6 border-2 border-pastelPink shadow-cloud flex flex-col justify-between relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-16 h-16 bg-gradient-to-bl from-pastelPink/10 to-transparent rounded-bl-full"></div>
+                            <div>
+                                <h3 class="text-lg font-bold text-cocoaWarm mb-2 flex items-center gap-1.5">⏱️ ตั้งเวลานอนหลับ (Bedtime Limit)</h3>
+                                <p class="text-cocoaLight mb-4 text-xs leading-relaxed font-medium">เมื่อหมดเวลาพักสายตา ป่าเทพนิยายจะค่อย ๆ ดับแสงและพาน้อง ๆ เข้านอน เพื่อปกป้องสายตาและสุขภาพจากการใช้งานจอ</p>
+                                
+                                <div class="grid grid-cols-3 gap-2 mb-4">
+                                    <button onclick="startScreenTimer(60)" class="bg-pastelPinkLight hover:bg-pastelPink border border-pastelPink/40 rounded-xl py-2 font-bold text-cocoaWarm text-xs transition min-h-[40px]">1 นาที (ทดสอบ)</button>
+                                    <button onclick="startScreenTimer(900)" class="bg-pastelPinkLight hover:bg-pastelPink border border-pastelPink/40 rounded-xl py-2 font-bold text-cocoaWarm text-xs transition min-h-[40px]">15 นาที</button>
+                                    <button onclick="startScreenTimer(1800)" class="bg-pastelPinkLight hover:bg-pastelPink border border-pastelPink/40 rounded-xl py-2 font-bold text-cocoaWarm text-xs transition min-h-[40px]">30 นาที</button>
+                                </div>
+
+                                <div class="bg-[#FFFDF6] border border-pastelYellow rounded-xl p-4 text-center shadow-inner">
+                                    <span class="text-cocoaLight block text-[10px] font-bold uppercase tracking-wider">สถานะการทำงาน:</span>
+                                    <span id="screen-timer-display" class="text-sm font-bold text-strawberrySweet block mt-1">ยังไม่มีการตั้งเวลาถอยหลัง</span>
+                                </div>
+                            </div>
+                            
+                            <button onclick="stopScreenTimer()" class="w-full mt-6 bg-pastelPinkLight hover:bg-pastelPink text-cocoaWarm font-bold py-2.5 rounded-xl border border-pastelPink/40 transition min-h-[40px] text-xs">ยกเลิกเวลากล่อมไพรทั้งหมด</button>
+                        </div>
+
+                        <!-- Care Tips/EQ Article -->
+                        <div class="bg-white rounded-[32px] p-6 border-2 border-pastelYellow shadow-cloud">
+                            <h3 class="text-lg font-bold text-cocoaWarm mb-4 flex items-center gap-1.5">🧁 เคล็ดลับเลี้ยงใจส่งเสริมทักษะผู้เยาว์</h3>
+                            <ul class="space-y-3 text-xs text-cocoaWarm leading-relaxed font-medium">
+                                <li class="flex items-start gap-3">
+                                    <span class="text-strawberrySweet text-base mt-0.5">🌟</span>
+                                    <span><strong>คัดลอกเสียงมาสคอต:</strong> คุณแม่คุณพ่อลองปรับเสียงเบาสบายแบบพี่หมีโมจิ หรือน้ำเสียงสนุกสนานร่าเริงตามน้องกระต่ายเบอร์รี่ เพื่อกระตุ้นจินตนาการเด็ก</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="text-strawberrySweet text-base mt-0.5">🌟</span>
+                                    <span><strong>ลากเส้นและแตะปัด:</strong> ชวนให้น้อง ๆ ฝึกใช้นิ้วลากบนกระดานระบายสี เพื่อพัฒนากล้ามเนื้อมัดเล็กและความคิดสร้างสรรค์</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="text-strawberrySweet text-base mt-0.5">🌟</span>
+                                    <span><strong>ฝึกสมาธิด้วยลมหายใจ:</strong> ในนิทานของลูกหมี ชวนลูกน้อยมองดูแอนิเมชันก้อนลมหายใจเข้าออกวิเศษ เพื่อฝึกการควบคุมอารมณ์และสมาธิได้อย่างลึกซึ้ง</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- PREMIUM SYSTEMIC NOTIFICATION MODAL -->
+        <div id="system-modal" class="hidden fixed inset-0 z-50 bg-[#FFF5F7]/80 backdrop-blur-sm flex items-center justify-center p-4">
+            <div class="bg-white max-w-xs w-full rounded-[32px] p-5 text-center border-2 border-pastelPink shadow-cloud flex flex-col items-center relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-10 h-10 bg-pastelPinkLight rounded-bl-full"></div>
+                <span id="sys-modal-icon" class="text-6xl mb-3">🌟</span>
+                <h4 id="sys-modal-title" class="text-lg font-bold text-cocoaWarm mb-1">สำเร็จลุล่วงจ้า</h4>
+                <p id="sys-modal-desc" class="text-cocoaLight mb-5 text-xs font-medium">การทำงานเรียบร้อยถูกต้องตามกระบวนการนุ่มฟูแล้วจ้า</p>
+                <button onclick="closeSysModal()" class="w-full bg-gradient-to-b from-pastelYellow to-pastelPink hover:from-pastelPink hover:to-pastelPinkLight text-cocoaWarm font-bold py-2.5 rounded-xl border border-pastelPink/20 transition min-h-[40px] shadow-sm text-xs">ตกลงเข้าใจแล้วจ้า 🌸</button>
+            </div>
+        </div>
+
+        <!-- REST SCREEN (Screen Time Limiter Rest Panel) -->
+        <div id="screen-limiter-overlay" class="hidden fixed inset-0 z-[100] bg-pastelPurpleLight flex flex-col items-center justify-center p-6 text-center text-cocoaWarm">
+            <div class="max-w-md w-full flex flex-col items-center gap-5 animate-float-cloud">
+                <span class="text-8xl filter drop-shadow-sm">🐻💤🌙</span>
+                <h2 class="text-3xl font-playful font-bold text-strawberrySweet">ถึงเวลานอนหลับปุ๋ยสบายใจแล้วจ้า</h2>
+                <p class="text-base text-cocoaWarm font-medium leading-relaxed">
+                    เหล่าเพื่อนพาสเทลได้เวลาพักผ่อนแล้ว ดวงดาวกำลังส่องแสงอ่อน ๆ ปลอบประโลม ชวนน้อง ๆ วางหน้าจอ คลายนอนนิ่ง ยืดตัวกอดผ้าห่ม แล้วเคลิ้มฝันดีพร้อมกันนะจ๊ะ
+                </p>
+                <div class="bg-white border border-pastelPurple/30 p-5 rounded-2xl w-full shadow-sm">
+                    <p class="text-xs text-cocoaLight font-medium">ผู้ปกครองต้องการเปิดใช้งานนิทานหรือต่อเวลาใช่หรือไม่?</p>
+                    <button onclick="unlockScreenGate()" class="mt-3 bg-gradient-to-b from-pastelYellow to-pastelPink hover:from-pastelPink hover:to-pastelPinkLight text-cocoaWarm font-bold py-2 px-6 rounded-xl border border-pastelPink/40 transition active:scale-95 min-h-[40px] shadow-sm text-xs">ผ่านประตูกล่อมป่า</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cozy and Elegant Soft Footer -->
+        <footer class="bg-gradient-to-t from-[#FFF5F7] to-white py-8 px-6 text-center text-cocoaLight border-t-2 border-pastelPink/25 text-xs mt-auto relative">
+            <p class="font-bold text-strawberrySweet text-sm">🌸 WONDERLAND TALES - ป่าดนตรีและวิมานนิทานเด็กสีพาสเทล ☁️</p>
+            <p class="text-[11px] text-cocoaLight mt-1 font-medium">สงวนลิขสิทธิ์ความน่ารักและผ่อนคลาย • ปลอดภัยและถนอมสายตาอย่างงดงามที่สุด</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // Global state of the Cute Soft Web App
+        let appState = {
+            activePage: 'home',
+            bgAudioPlaying: false,
+            audioCtx: null,
+            ambienceNode: null,
+            parentUnlocked: false,
+            screenTimer: null,
+            screenTimerSeconds: 0,
+            activeStory: null,
+            activeStoryPage: 0,
+            paintColor: '#FFB6C1', // Default sweet pink
+            paintBrushSize: 8,
+            currentSecretAnimal: 'bird',
+            voiceSpeed: 0.80, // ปรับความเร็วเริ่มต้นให้อ่อนโยนและฟังสบายขึ้นสำหรับเด็กเล็ก
+            isBreathingIn: true,
+            breathInterval: null
+        };
+
+        const stories = {
+            1: {
+                title: "กระต่ายเบอร์รี่กับแครอทแบ่งปัน",
+                themeColor: "from-pastelPinkLight via-white to-pastelPinkLight",
+                pages: [
+                    { text: "กาลครั้งหนึ่ง ณ สวนพาสเทลปุยเมฆแสนสดใส น้องกระต่ายเบอร์รี่ตัวอ้วนฟูน่ารัก ค่อย ๆ เต้นรำกระโดดดุ๊กดิ๊กผ่านทิวต้นไม้อ่อนสีพาสเทลอย่างเริงร่า", item: "🥕" },
+                    { text: "จู่ ๆ เธอก็พบผลแครอทขนาดมหึมาหวานฉ่ำสีส้มสด เบอร์รี่กอดแครอทผลยักษ์นี้ด้วยความดีใจ ยิ้มตาหยีอย่างมีความสุขที่สุดเลยจ้า", item: "🍰" },
+                    { text: "ในป่ามีผองเพื่อนสัตว์กำลังท้องกิ่ว เบอร์รี่ไม่รอช้ารีบแบ่งส่วนแครอทวิเศษสลับกันทานอย่างสนุกสนานด้วยความรักและแบ่งปันให้ทุกคนอิ่มใจ", item: "🧁" },
+                    { text: "เพื่อนป่าซาบซึ้งใจจึงพากันขนผลไม้หวานและก้อนเนยหอม มารวมจัดมื้อเลี้ยงขอบคุณใต้อ้อมเงาปุยเมฆ เบอร์รี่รับรู้เลยว่าความแบ่งปันช่างแสนอร่อยหวานชื่นใจจริงๆ ครับ", item: "🍭" }
+                ]
+            },
+            2: {
+                title: "เต่าน้อยต้วมเตี้ยมปีนเขาป่าพาสเทล",
+                themeColor: "from-pastelGreenLight via-white to-pastelGreenLight",
+                pages: [
+                    { text: "ณ ตีนเนินหินนุ่ม เจ้าเต่าน้อยต้วมเตี้ยมแหงนมองเขาสูงพาสเทลแสนสงบ เธอฝันอยากปีนไปทานผลเบอร์รี่สุกงามรสชาติหวานอมเปรี้ยวบนขุนเขาสวรรค์" },
+                    { text: "สัตว์อื่น ๆ วิ่งเล่นหัวเราะเยาะว่าเธอตัวเตี้ยต้วมเตี้ยมชักช้าคงไม่มีวันทำสำเร็จ แต่เต่าน้อยส่งรอยยิ้มแสนหวานและย่ำก้าวเท้าค่อย ๆ ปีนอย่างตั้งใจ ฮึบ!" },
+                    { text: "พี่หมีโมจิแสนอบอุ่นส่งขวดน้ำผลไม้หอมพร้อมกระซิบบอกทาง เต่าน้อยมีน้ำใจพากเพียรไม่ท้อแม้เนินหินจะชัน ท่อนขาเล็ก ๆ ค่อย ๆ ดันขึ้นไปอย่างสม่ำเสมอ" },
+                    { text: "ในที่สุดเต่าน้อยก็เดินถึงยอดผาสำราญ ดอกไม้ปุยเมฆเบ่งบาน ยินดีด้วยนะครับ! ต้วมเตี้ยมได้นอนกินผลบลูเบอร์รี่สมหวังใจ สมกับผลของความพากเพียรที่เฝ้ารอ" }
+                ]
+            },
+            3: {
+                title: "ลูกหมีโมจิกับดวงดาววิเศษ",
+                themeColor: "from-pastelPurpleLight via-white to-pastelPurpleLight",
+                pages: [
+                    { text: "ท้องฟ้าค่ำคืนเปลี่ยนสีเป็นสีม่วงบลูเบอร์รี่นวลตา ลูกหมีโมจิยังนอนตาแป๋ว แก้มอ้วนกลม ขยับตัวไปมานอนไม่หลับในโพรงถ้ำปุยเมฆอันอบอุ่น" },
+                    { text: "คุณแม่หมีผู้ใจดีและนิ่มนวลชวนลูกน้อยชื่นชมดวงดาวกระพริบวิ้ง ๆ แผ่วเบา พร้อมพาน้องโมจิเริ่มปรับลมหายใจวิเศษ เข้าลึก ๆ... และออกช้า ๆ อบอุ่นใจ" },
+                    { text: "มาช่วยพี่หมีโมจิฝึกสูดลมอุ่นกันเถอะครับเด็กดี เพ่งมองก้อนหายใจกลมโตขยายป่อง และพัดลมหอมออกสบายตา ผ่อนแก้มอ้วนของน้องหมีให้นิ่งคลาย" },
+                    { text: "เสียงก้านไม้ลมพัดโบกอารมณ์ คลื่นลมวิเศษโอบกอด ค่อย ๆ ขับกล่อมให้ลูกหมีและเด็กดีทุกคนเคลิ้มหลับใหลอย่างมีความสุข ฝันดีฝันหวานในดินแดนปุยเมฆนะครับ" }
+                ]
+            }
+        };
+
+        function switchPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.add('hidden');
+                section.classList.remove('flex');
+            });
+
+            const target = document.getElementById('page-' + pageId);
+            if (target) {
+                target.classList.remove('hidden');
+                target.classList.add('flex');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            appState.activePage = pageId;
+
+            synthTone(659.25, 0.08, 'sine', 0.08);
+        }
+
+        function showSysModal(title, desc, icon = "🌟") {
+            document.getElementById('sys-modal-title').textContent = title;
+            document.getElementById('sys-modal-desc').textContent = desc;
+            document.getElementById('sys-modal-icon').textContent = icon;
+            document.getElementById('system-modal').classList.remove('hidden');
+        }
+
+        function closeSysModal() {
+            document.getElementById('system-modal').classList.add('hidden');
+            synthTone(523.25, 0.08, 'sine', 0.08);
+        }
+
+        function initAudioContext() {
+            if (!appState.audioCtx) {
+                appState.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (appState.audioCtx.state === 'suspended') {
+                appState.audioCtx.resume();
+            }
+        }
+
+        function synthTone(frequency, duration, type = 'sine', volume = 0.08) {
+            try {
+                initAudioContext();
+                const osc = appState.audioCtx.createOscillator();
+                const gain = appState.audioCtx.createGain();
+                const filter = appState.audioCtx.createBiquadFilter();
+
+                osc.type = type;
+                osc.frequency.setValueAtTime(frequency, appState.audioCtx.currentTime);
+
+                // Gentle low-pass filter to make synth tones cozy and baby-friendly
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(1000, appState.audioCtx.currentTime);
+
+                gain.gain.setValueAtTime(volume, appState.audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, appState.audioCtx.currentTime + duration);
+
+                osc.connect(filter);
+                filter.connect(gain);
+                gain.connect(appState.audioCtx.destination);
+
+                osc.start();
+                osc.stop(appState.audioCtx.currentTime + duration);
+            } catch (err) {
+                console.log("Audio trigger blocked or failed: ", err);
+            }
+        }
+
+        function toggleAmbience() {
+            initAudioContext();
+            const btn = document.getElementById('bg-sound-btn');
+            
+            if (appState.bgAudioPlaying) {
+                if (appState.ambienceNode) {
+                    try { appState.ambienceNode.stop(); } catch(e) {}
+                    appState.ambienceNode = null;
+                }
+                appState.bgAudioPlaying = false;
+                btn.className = "bg-gradient-to-b from-[#FFF5F7] to-pastelPink hover:from-pastelPink hover:to-[#FFB6C1] text-strawberrySweet p-3 rounded-full border-2 border-white w-12 h-12 flex items-center justify-center transition-all duration-300 hover:rotate-12 active:scale-90 shadow-md animate-bubble-pulse";
+            } else {
+                try {
+                    const bufferSize = 2 * appState.audioCtx.sampleRate;
+                    const noiseBuffer = appState.audioCtx.createBuffer(1, bufferSize, appState.audioCtx.sampleRate);
+                    const output = noiseBuffer.getChannelData(0);
+                    
+                    for (let i = 0; i < bufferSize; i++) {
+                        output[i] = Math.random() * 2 - 1;
+                    }
+
+                    const whiteNoise = appState.audioCtx.createBufferSource();
+                    whiteNoise.buffer = noiseBuffer;
+                    whiteNoise.loop = true;
+
+                    const filter = appState.audioCtx.createBiquadFilter();
+                    filter.type = 'bandpass';
+                    filter.frequency.value = 600; 
+                    filter.Q.value = 1.2;
+
+                    const gain = appState.audioCtx.createGain();
+                    gain.gain.value = 0.02;
+
+                    const lfo = appState.audioCtx.createOscillator();
+                    lfo.frequency.value = 0.08; 
+                    const lfoGain = appState.audioCtx.createGain();
+                    lfoGain.gain.value = 150;
+
+                    lfo.connect(lfoGain);
+                    lfoGain.connect(filter.frequency);
+                    
+                    whiteNoise.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(appState.audioCtx.destination);
+
+                    lfo.start();
+                    whiteNoise.start();
+
+                    appState.ambienceNode = whiteNoise;
+                    appState.bgAudioPlaying = true;
+                    
+                    btn.className = "bg-gradient-to-r from-pastelBlue to-pastelBlueLight text-cocoaWarm p-3 rounded-full border-2 border-white w-12 h-12 flex items-center justify-center transition-all duration-300 rotate-12 active:scale-90 shadow-md";
+                    
+                    synthTone(523.25, 0.4, 'sine', 0.05);
+                    setTimeout(() => synthTone(659.25, 0.4, 'sine', 0.04), 150);
+                    setTimeout(() => synthTone(783.99, 0.5, 'sine', 0.04), 300);
+                } catch (e) {
+                    console.log("Failed compiling soft waves: ", e);
+                }
+            }
+        }
+
+        function triggerMascotSound(mascot) {
+            if (mascot === 'bear') {
+                synthTone(261.63, 0.3, 'sine', 0.12);
+                setTimeout(() => synthTone(329.63, 0.3, 'sine', 0.12), 100);
+            } else if (mascot === 'rabbit') {
+                synthTone(587.33, 0.1, 'sine', 0.1);
+                setTimeout(() => synthTone(698.46, 0.1, 'sine', 0.1), 60);
+                setTimeout(() => synthTone(880.00, 0.15, 'sine', 0.1), 120);
+            } else if (mascot === 'owl') {
+                synthTone(392.00, 0.2, 'sine', 0.1);
+                setTimeout(() => synthTone(349.23, 0.3, 'sine', 0.1), 100);
+            }
+        }
+
+        function readStory(id) {
+            appState.activeStory = id;
+            appState.activeStoryPage = 0;
+            
+            const story = stories[id];
+            const header = document.getElementById('reader-header');
+            header.className = `p-4 flex justify-between items-center text-cocoaWarm font-bold text-lg md:text-xl border-b-2 border-pastelPink/30 relative z-20 shadow-sm bg-gradient-to-r ${story.themeColor}`;
+            
+            document.getElementById('story-title').textContent = story.title;
+            document.getElementById('story-reader').classList.remove('hidden');
+
+            updateStoryPage();
+            synthTone(440.00, 0.15, 'sine', 0.08); 
+            
+            setTimeout(() => {
+                narratePage();
+            }, 800);
+        }
+
+        function closeStory() {
+            document.getElementById('story-reader').classList.add('hidden');
+            if (window.speechSynthesis) {
+                window.speechSynthesis.cancel();
+            }
+            toggleVoiceVisuals(false);
+            appState.activeStory = null;
+            synthTone(329.63, 0.12, 'sine', 0.08);
+        }
+
+        function updateStoryPage() {
+            const story = stories[appState.activeStory];
+            const pageIndex = appState.activeStoryPage;
+            const page = story.pages[pageIndex];
+
+            document.getElementById('story-content-text').textContent = page.text;
+            document.getElementById('page-counter').textContent = `บทที่ ${pageIndex + 1} / ${story.pages.length}`;
+
+            document.getElementById('prev-page-btn').disabled = (pageIndex === 0);
+            document.getElementById('next-page-btn').disabled = (pageIndex === story.pages.length - 1);
+
+            document.getElementById('s1-graphic').classList.add('hidden');
+            document.getElementById('s2-graphic').classList.add('hidden');
+            document.getElementById('s3-graphic').classList.add('hidden');
+            document.getElementById('s2-action-area').classList.add('hidden');
+
+            if (appState.activeStory === 1) {
+                const s1 = document.getElementById('s1-graphic');
+                s1.classList.remove('hidden');
+                document.getElementById('s1-item-box').textContent = page.item;
+            } 
+            else if (appState.activeStory === 2) {
+                const s2 = document.getElementById('s2-graphic');
+                s2.classList.remove('hidden');
+                document.getElementById('s2-action-area').classList.remove('hidden');
+                
+                const progress = pageIndex / (story.pages.length - 1);
+                const turtle = document.getElementById('turtle-mascot');
+                const leftVal = 15 + (progress * 65);
+                const topVal = 80 - (progress * 55);
+                
+                turtle.style.left = leftVal + '%';
+                turtle.style.top = topVal + '%';
+
+                const rock = document.getElementById('rock-obstacle');
+                rock.style.transform = "scale(1) rotate(0deg)";
+                rock.style.opacity = "1";
+            } 
+            else if (appState.activeStory === 3) {
+                const s3 = document.getElementById('s3-graphic');
+                s3.classList.remove('hidden');
+            }
+        }
+
+        function nextPage() {
+            const story = stories[appState.activeStory];
+            if (appState.activeStoryPage < story.pages.length - 1) {
+                appState.activeStoryPage++;
+                updateStoryPage();
+                synthTone(523.25, 0.08, 'sine', 0.08); 
+                if (window.speechSynthesis) window.speechSynthesis.cancel();
+                toggleVoiceVisuals(false);
+                setTimeout(() => { narratePage(); }, 600);
+            }
+        }
+
+        function prevPage() {
+            if (appState.activeStoryPage > 0) {
+                appState.activeStoryPage--;
+                updateStoryPage();
+                synthTone(392.00, 0.08, 'sine', 0.08);
+                if (window.speechSynthesis) window.speechSynthesis.cancel();
+                toggleVoiceVisuals(false);
+                setTimeout(() => { narratePage(); }, 600);
+            }
+        }
+
+        function pushRockObstacle() {
+            synthTone(300, 0.15, 'triangle', 0.15);
+            setTimeout(() => { synthTone(600, 0.2, 'sine', 0.1); }, 100);
+            
+            const rock = document.getElementById('rock-obstacle');
+            rock.style.transform = "translate(60px, -40px) rotate(180deg) scale(0)";
+            rock.style.opacity = "0";
+
+            setTimeout(() => {
+                nextPage();
+            }, 600);
+        }
+
+        function startBreathingAnimation() {
+            appState.breathInterval = setInterval(() => {
+                appState.isBreathingIn = !appState.isBreathingIn;
+                const textElem = document.getElementById('breath-text');
+                if (textElem) {
+                    textElem.textContent = appState.isBreathingIn ? "เข้า..." : "ออก...";
+                    textElem.className = appState.isBreathingIn ? "text-xs text-strawberrySweet font-bold mt-0.5 animate-pulse" : "text-xs text-cocoaWarm font-bold mt-0.5";
+                }
+            }, 2500);
+        }
+
+        function setVoiceSpeed(rate) {
+            appState.voiceSpeed = rate;
+            
+            document.getElementById('speed-btn-slow').className = "flex-1 sm:flex-none bg-white hover:bg-pastelYellow text-cocoaWarm px-2.5 py-1.5 rounded-lg border border-pastelYellow/60 text-xs font-bold flex items-center justify-center gap-1";
+            document.getElementById('speed-btn-normal').className = "flex-1 sm:flex-none bg-white hover:bg-pastelYellow text-cocoaWarm px-2.5 py-1.5 rounded-lg border border-pastelYellow/60 text-xs font-bold flex items-center justify-center gap-1";
+            document.getElementById('speed-btn-fast').className = "flex-1 sm:flex-none bg-white hover:bg-pastelYellow text-cocoaWarm px-2.5 py-1.5 rounded-lg border border-pastelYellow/60 text-xs font-bold flex items-center justify-center gap-1";
+            
+            if (rate === 0.65) {
+                document.getElementById('speed-btn-slow').className = "flex-1 sm:flex-none bg-pastelYellow text-cocoaWarm px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1";
+            } else if (rate === 0.85) {
+                document.getElementById('speed-btn-normal').className = "flex-1 sm:flex-none bg-pastelYellow text-cocoaWarm px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1";
+            } else {
+                document.getElementById('speed-btn-fast').className = "flex-1 sm:flex-none bg-pastelYellow text-cocoaWarm px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1";
+            }
+
+            synthTone(350 + (rate * 80), 0.08, 'sine', 0.08);
+
+            if (window.speechSynthesis && window.speechSynthesis.speaking) {
+                window.speechSynthesis.cancel();
+                setTimeout(() => narratePage(), 80);
+            }
+        }
+
+        function toggleVoiceVisuals(isPlaying) {
+            const visualizer = document.getElementById('audio-wave-panel');
+            const speakBtnText = document.getElementById('speaker-text');
+            const speakerIcon = document.getElementById('speaker-icon');
+
+            if (isPlaying) {
+                visualizer.classList.remove('hidden');
+                speakBtnText.textContent = "กดสั่งหยุดเสียงพูดชั่วคราว";
+                speakerIcon.textContent = "⏹️";
+            } else {
+                visualizer.classList.add('hidden');
+                speakBtnText.textContent = "กดฟังเสียงเล่าปุยเมฆ";
+                speakerIcon.textContent = "🔊";
+            }
+        }
+
+        // Stories with light and cute content
+        // Enhanced maternal Thai female TTS settings.
+        // It selects the gentlest female voice like Kanya, Achara, or Google Female.
+        function narratePage() {
+            if (!window.speechSynthesis) {
+                showSysModal("ไม่รองรับระบบเสียงพูด", "ขออภัยด้วยครับคุณแม่ ระบบเบราว์เซอร์นี้ยังไม่รองรับเสียงพูดภาษาไทยครับ", "❌");
+                return;
+            }
+
+            if (window.speechSynthesis.speaking) {
+                window.speechSynthesis.cancel();
+                toggleVoiceVisuals(false);
+                synthTone(220, 0.05, 'sine', 0.08);
+                return;
+            }
+
+            const pageText = document.getElementById('story-content-text').textContent;
+            const utter = new SpeechSynthesisUtterance(pageText);
+            
+            // Get list of voices
+            const voices = window.speechSynthesis.getVoices();
+            
+            // Filter only Thai voices
+            const thaiVoices = voices.filter(v => v.lang.startsWith('th') || v.lang === 'th-TH');
+            
+            // Prioritize known gentle female Thai voices across different platforms (iOS, Windows, Android)
+            const femaleThaiKeywords = ['kanya', 'achara', 'premwadee', 'narisa', 'female', 'standard-a', 'standard-c', 'google'];
+            let selectedVoice = null;
+
+            for (const keyword of femaleThaiKeywords) {
+                selectedVoice = thaiVoices.find(v => v.name.toLowerCase().includes(keyword));
+                if (selectedVoice) break;
+            }
+
+            // Fallback to any available Thai voice
+            if (!selectedVoice && thaiVoices.length > 0) {
+                selectedVoice = thaiVoices[0];
+            }
+
+            if (selectedVoice) {
+                utter.voice = selectedVoice;
+            }
+
+            utter.lang = 'th-TH';
+            utter.rate = appState.voiceSpeed; 
+            
+            // Pitch 1.08 is perfect for an incredibly warm, motherly, and sweet storyteller tone (not too high/squeaky)
+            utter.pitch = 1.08; 
+
+            utter.onstart = () => {
+                toggleVoiceVisuals(true);
+            };
+
+            utter.onend = () => {
+                toggleVoiceVisuals(false);
+            };
+
+            utter.onerror = () => {
+                toggleVoiceVisuals(false);
+            };
+
+            window.speechSynthesis.speak(utter);
+        }
+
+        // Beautiful Soft Drawing Canvas Setup
+        let canvas, ctx;
+        let isDrawing = false;
+
+        function setupColoringCanvas() {
+            canvas = document.getElementById('coloring-canvas');
+            ctx = canvas.getContext('2d');
+
+            const container = canvas.parentElement;
+            canvas.width = container.clientWidth;
+            canvas.height = container.clientHeight;
+
+            drawBackgroundOutline();
+
+            canvas.addEventListener('mousedown', startPaint);
+            canvas.addEventListener('mousemove', drawPaint);
+            canvas.addEventListener('mouseup', stopPaint);
+            canvas.addEventListener('mouseleave', stopPaint);
+
+            canvas.addEventListener('touchstart', (e) => {
+                const touch = e.touches[0];
+                const mouseEvent = new MouseEvent("mousedown", {
+                    clientX: touch.clientX,
+                    clientY: touch.clientY
+                });
+                canvas.dispatchEvent(mouseEvent);
+            }, { passive: true });
+
+            canvas.addEventListener('touchmove', (e) => {
+                const touch = e.touches[0];
+                const mouseEvent = new MouseEvent("mousemove", {
+                    clientX: touch.clientX,
+                    clientY: touch.clientY
+                });
+                canvas.dispatchEvent(mouseEvent);
+            }, { passive: true });
+
+            canvas.addEventListener('touchend', () => {
+                const mouseEvent = new MouseEvent("mouseup", {});
+                canvas.dispatchEvent(mouseEvent);
+            }, { passive: true });
+        }
+
+        function drawBackgroundOutline() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.strokeStyle = '#FFD1DC'; // Cute pastel pink outline
+            ctx.lineWidth = 3;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            // Beautiful cute flower outline
+            ctx.beginPath();
+            ctx.moveTo(canvas.width / 2, canvas.height * 0.45);
+            ctx.lineTo(canvas.width / 2, canvas.height * 0.8);
+            ctx.stroke();
+
+            // Leaf 1
+            ctx.beginPath();
+            ctx.ellipse(canvas.width / 2 - 25, canvas.height * 0.65, 18, 10, -Math.PI/6, 0, 2*Math.PI);
+            ctx.stroke();
+
+            // Core
+            ctx.beginPath();
+            ctx.arc(canvas.width / 2, canvas.height * 0.4, 24, 0, 2 * Math.PI);
+            ctx.stroke();
+
+            // Petals
+            const petals = 5;
+            for (let i = 0; i < petals; i++) {
+                const angle = (i * 2 * Math.PI) / petals;
+                const px = canvas.width / 2 + Math.cos(angle) * 36;
+                const py = (canvas.height * 0.4) + Math.sin(angle) * 36;
+                ctx.beginPath();
+                ctx.arc(px, py, 16, 0, 2 * Math.PI);
+                ctx.stroke();
+            }
+
+            // Smile in core
+            ctx.fillStyle = '#8A7A7A';
+            ctx.beginPath();
+            ctx.arc(canvas.width / 2 - 8, canvas.height * 0.38, 3, 0, 2 * Math.PI);
+            ctx.arc(canvas.width / 2 + 8, canvas.height * 0.38, 3, 0, 2 * Math.PI);
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(canvas.width / 2, canvas.height * 0.41, 8, 0, Math.PI);
+            ctx.stroke();
+        }
+
+        function getMousePos(canvasDom, mouseEvent) {
+            const rect = canvasDom.getBoundingClientRect();
+            return {
+                x: mouseEvent.clientX - rect.left,
+                y: mouseEvent.clientY - rect.top
+            };
+        }
+
+        function startPaint(e) {
+            isDrawing = true;
+            const pos = getMousePos(canvas, e);
+            ctx.beginPath();
+            ctx.moveTo(pos.x, pos.y);
+            synthTone(480, 0.04, 'sine', 0.01);
+        }
+
+        function drawPaint(e) {
+            if (!isDrawing) return;
+            const pos = getMousePos(canvas, e);
+            ctx.lineTo(pos.x, pos.y);
+            ctx.strokeStyle = appState.paintColor;
+            ctx.lineWidth = appState.paintBrushSize;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.stroke();
+        }
+
+        function stopPaint() {
+            isDrawing = false;
+        }
+
+        function setPaintColor(colorHex) {
+            appState.paintColor = colorHex;
+            synthTone(440, 0.05, 'sine', 0.08);
+        }
+
+        function clearCanvas() {
+            drawBackgroundOutline();
+            synthTone(329.63, 0.1, 'sine', 0.05);
+        }
+
+        function changeBrushSize() {
+            appState.paintBrushSize = appState.paintBrushSize === 8 ? 16 : appState.paintBrushSize === 16 ? 24 : 8;
+            synthTone(appState.paintBrushSize * 15 + 250, 0.08, 'sine', 0.08);
+            showSysModal("เปลี่ยนขนาดหัวพู่กันเรียบร้อย", `เปลี่ยนเป็นขนาด: ${appState.paintBrushSize === 8 ? 'ขนาดระบายละเอียด' : appState.paintBrushSize === 16 ? 'ขนาดมาตรฐานพาสเทล' : 'ขนาดใหญ่นุ่มละมุนใจ'} แล้วจ้า`, "🖌️");
+        }
+
+        // Animal Sound guessing API
+        function playSecretAnimalSound() {
+            initAudioContext();
+            
+            const animals = ['bird', 'frog', 'bee'];
+            const target = animals[Math.floor(Math.random() * animals.length)];
+            appState.currentSecretAnimal = target;
+
+            if (target === 'bird') {
+                const now = appState.audioCtx.currentTime;
+                for (let i = 0; i < 4; i++) {
+                    const osc = appState.audioCtx.createOscillator();
+                    const gain = appState.audioCtx.createGain();
+                    
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(1000 + (i * 100), now + (i * 0.12));
+                    osc.frequency.exponentialRampToValueAtTime(1600, now + (i * 0.12) + 0.08);
+                    
+                    gain.gain.setValueAtTime(0.06, now + (i * 0.12));
+                    gain.gain.linearRampToValueAtTime(0.001, now + (i * 0.12) + 0.08);
+                    
+                    osc.connect(gain);
+                    gain.connect(appState.audioCtx.destination);
+                    
+                    osc.start(now + (i * 0.12));
+                    osc.stop(now + (i * 0.12) + 0.08);
+                }
+            } 
+            else if (target === 'frog') {
+                const now = appState.audioCtx.currentTime;
+                const osc = appState.audioCtx.createOscillator();
+                const gain = appState.audioCtx.createGain();
+                
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(140, now);
+                osc.frequency.linearRampToValueAtTime(110, now + 0.4);
+                
+                const amOsc = appState.audioCtx.createOscillator();
+                amOsc.frequency.value = 35; 
+                const amGain = appState.audioCtx.createGain();
+                amGain.gain.value = 0.08;
+
+                gain.gain.value = 0.12;
+                
+                amOsc.connect(amGain);
+                amGain.connect(gain.gain);
+                
+                osc.connect(gain);
+                gain.connect(appState.audioCtx.destination);
+                
+                osc.start(now);
+                amOsc.start(now);
+                
+                osc.stop(now + 0.4);
+                amOsc.stop(now + 0.4);
+            } 
+            else if (target === 'bee') {
+                const now = appState.audioCtx.currentTime;
+                const osc = appState.audioCtx.createOscillator();
+                const gain = appState.audioCtx.createGain();
+                
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(220, now);
+                osc.frequency.linearRampToValueAtTime(250, now + 0.6);
+                
+                gain.gain.setValueAtTime(0.05, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+                
+                osc.connect(gain);
+                gain.connect(appState.audioCtx.destination);
+                
+                osc.start(now);
+                osc.stop(now + 0.6);
+            }
+        }
+
+        function guessAnimal(animalKey) {
+            const feedback = document.getElementById('game-feedback');
+            const feedbackTxt = document.getElementById('feedback-text');
+            feedback.classList.remove('hidden');
+
+            if (animalKey === appState.currentSecretAnimal) {
+                feedbackTxt.textContent = "เก่งที่สุดเลยจ้า ตอบถูกเรียบร้อยแล้วจ้า! 🎉🌟";
+                feedbackTxt.className = "text-sm font-bold text-[#FF8B94]";
+                
+                synthTone(523.25, 0.1, 'sine', 0.1);
+                setTimeout(() => synthTone(659.25, 0.1, 'sine', 0.1), 80);
+                setTimeout(() => synthTone(783.99, 0.15, 'sine', 0.1), 160);
+            } else {
+                feedbackTxt.textContent = "อุ๊ย! ผิดกิ่งไม้ไปหน่อย ลองฟังจังหวะคลื่นใหม่อีกรอบนะครับ 🐝🐦";
+                feedbackTxt.className = "text-sm font-bold text-cocoaLight";
+                synthTone(220, 0.25, 'sine', 0.08);
+            }
+        }
+
+        // Parental gate control
+        let targetMathAnswer = 23;
+
+        function setupParentalGateQuestion() {
+            const n1 = Math.floor(Math.random() * 6) + 12;
+            const n2 = Math.floor(Math.random() * 6) + 5;
+            targetMathAnswer = n1 + n2;
+            document.getElementById('gate-question').textContent = `${n1} + ${n2} = ?`;
+        }
+
+        function checkParentalGate() {
+            const val = document.getElementById('gate-answer').value;
+            if (parseInt(val) === targetMathAnswer) {
+                appState.parentUnlocked = true;
+                document.getElementById('parental-gate').classList.add('hidden');
+                document.getElementById('parents-unlocked-content').classList.remove('hidden');
+                synthTone(659.25, 0.25, 'sine', 0.12);
+            } else {
+                setupParentalGateQuestion();
+                document.getElementById('gate-answer').value = '';
+                synthTone(150, 0.3, 'sine', 0.12);
+                showSysModal("คำนวณรหัสผ่านไม่ตรง", "ด่านทดสอบความปลอดภัยนี้สงวนไว้เพื่อผู้ปกครองเท่านั้นนะครับน้อง ๆ", "🔐");
+            }
+        }
+
+        // Screen Bedtime System
+        function startScreenTimer(seconds) {
+            stopScreenTimer();
+            appState.screenTimerSeconds = seconds;
+            updateScreenTimerUI();
+
+            appState.screenTimer = setInterval(() => {
+                appState.screenTimerSeconds--;
+                updateScreenTimerUI();
+
+                if (appState.screenTimerSeconds <= 0) {
+                    stopScreenTimer();
+                    document.getElementById('screen-limiter-overlay').classList.remove('hidden');
+                    if (window.speechSynthesis) window.speechSynthesis.cancel();
+                    synthTone(293.66, 1.0, 'sine', 0.15);
+                }
+            }, 1000);
+
+            showSysModal("ตั้งเวลากล่อมไพรรักษาตาเรียบร้อย", `จับเวลาถอยหลังอีก ${seconds / 60} นาที เพื่อให้ดวงตาของน้องได้รับการพักผ่อนที่ดีที่สุดจ้า`, "⏱️");
+        }
+
+        function stopScreenTimer() {
+            if (appState.screenTimer) {
+                clearInterval(appState.screenTimer);
+                appState.screenTimer = null;
+            }
+            appState.screenTimerSeconds = 0;
+            document.getElementById('screen-timer-display').textContent = "ยังไม่มีการตั้งเวลาถอยหลัง";
+        }
+
+        function updateScreenTimerUI() {
+            const block = document.getElementById('screen-timer-display');
+            if (appState.screenTimerSeconds > 0) {
+                const m = Math.floor(appState.screenTimerSeconds / 60);
+                const s = appState.screenTimerSeconds % 60;
+                block.textContent = `เหลือก่อนเวลาเข้านอน: ${m} นาที ${s} วินาที`;
+            } else {
+                block.textContent = "ยังไม่มีการตั้งเวลาถอยหลัง";
+            }
+        }
+
+        function unlockScreenGate() {
+            setupParentalGateQuestion();
+            appState.parentUnlocked = false;
+            document.getElementById('parental-gate').classList.remove('hidden');
+            document.getElementById('parents-unlocked-content').classList.add('hidden');
+            document.getElementById('screen-limiter-overlay').classList.add('hidden');
+            switchPage('parents');
+        }
+
+        window.onload = function() {
+            setupParentalGateQuestion();
+            setupColoringCanvas();
+            startBreathingAnimation();
+            console.log("Cute Pastel Magic Forest Activated.");
+        };
+    </script>
+</body>
+</html>
